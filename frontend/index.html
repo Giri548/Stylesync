@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleSync – AI Fashion Assistant</title>
+  <meta name="description" content="StyleSync is a luxury AI fashion assistant that helps you digitize your wardrobe, discover matching outfits, and plan your daily style.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+  <!-- Announcement Ribbon -->
+  <div class="ss-announcement">
+    Autumn / Winter Capsule Intelligence Is Live &nbsp;·&nbsp; Plan Your Week Effortlessly with StyleSync AI
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg ss-navbar">
+    <div class="container">
+      <a class="ss-brand" href="index.html">
+        <span class="ss-brand-mark">S</span>
+        <span>StyleSync</span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list fs-2 text-dark"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link ss-nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link ss-nav-link" href="#trending">Trending</a></li>
+          <li class="nav-item"><a class="nav-link ss-nav-link" href="#collections">Collections</a></li>
+          <li class="nav-item"><a class="nav-link ss-nav-link" href="recommendations.html">AI Stylist</a></li>
+          <li class="nav-item"><a class="nav-link ss-nav-link" href="wardrobe.html">Wardrobe</a></li>
+          <li class="nav-item"><a class="nav-link ss-nav-link" href="planner.html">Planner</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <a href="favorites.html" class="btn-icon-circle" title="Favorites">
+            <i class="bi bi-heart"></i>
+          </a>
+          <a href="admin/dashboard.html" class="btn-ss btn-ss-beige btn-ss-sm d-none d-xl-inline-flex">
+            Admin
+          </a>
+          <a href="auth.html" class="btn-ss btn-ss-outline btn-ss-sm">Sign In</a>
+          <a href="dashboard.html" class="btn-ss btn-ss-dark btn-ss-sm">My Studio</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="ss-hero">
+    <div class="ss-hero-media">
+      <img src="assets/images/hero-editorial.jpg" alt="StyleSync Editorial Fashion Hero">
+    </div>
+    <div class="ss-hero-overlay"></div>
+    <div class="container position-relative py-5">
+      <div class="row align-items-end g-4">
+        <div class="col-lg-7">
+          <div class="ss-hero-content">
+            <span class="eyebrow mb-3">AI-Powered Wardrobe Atelier</span>
+            <h1 class="ss-hero-title">
+              Curate your wardrobe.<br>
+              <em>Dress with intention.</em>
+            </h1>
+            <p class="lead text-muted-ss mb-4" style="max-width:520px;font-size:1.05rem;">
+              Upload your pieces, receive intelligent outfit pairings calibrated to your palette and occasion, and plan a serene week of effortless style.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="recommendations.html" class="btn-ss btn-ss-dark">
+                <i class="bi bi-stars"></i> Try AI Outfit Match
+              </a>
+              <a href="wardrobe.html" class="btn-ss btn-ss-outline">
+                Upload Your Wardrobe
+              </a>
+            </div>
+            <div class="d-flex flex-wrap gap-4 mt-5 pt-3 border-top border-beige" style="max-width:500px;">
+              <div>
+                <div class="font-serif fs-2 fw-semibold lh-1">12K+</div>
+                <div class="small text-muted-ss text-uppercase" style="font-size:0.68rem;letter-spacing:0.12em;">Curated Looks</div>
+              </div>
+              <div>
+                <div class="font-serif fs-2 fw-semibold lh-1">96%</div>
+                <div class="small text-muted-ss text-uppercase" style="font-size:0.68rem;letter-spacing:0.12em;">Match Precision</div>
+              </div>
+              <div>
+                <div class="font-serif fs-2 fw-semibold lh-1">4.9</div>
+                <div class="small text-muted-ss text-uppercase" style="font-size:0.68rem;letter-spacing:0.12em;">Member Rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-end">
+          <div class="ss-hero-float-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="small text-uppercase fw-semibold text-sand" style="font-size:0.64rem;letter-spacing:0.16em;">Today’s AI Edit</span>
+              <span class="ss-match-badge" style="font-size:0.64rem;padding:0.2rem 0.55rem;">98% Match</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <img src="assets/images/outfit-blazer-chic.jpg" alt="AI Daily Pick" class="rounded" style="width:68px;height:86px;object-fit:cover;object-position:center top;">
+              <div>
+                <div class="font-serif fs-5 fw-semibold lh-sm mb-1">Ivory Atelier Trench</div>
+                <div class="small text-muted-ss mb-2">Sand trench · Ivory knit · Gold chain</div>
+                <a href="dashboard.html" class="small fw-semibold text-dark text-decoration-none">Open Studio <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Marquee -->
+  <div class="ss-marquee" aria-hidden="true">
+    <div class="ss-marquee-track">
+      <span class="ss-marquee-item">Quiet Luxury <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Digital Wardrobe <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">AI Color Harmony <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Weekly Look Planner <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Effortless Tailoring <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Capsule Intelligence <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Quiet Luxury <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Digital Wardrobe <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">AI Color Harmony <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Weekly Look Planner <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Effortless Tailoring <span class="ss-marquee-dot"></span></span>
+      <span class="ss-marquee-item">Capsule Intelligence <span class="ss-marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- How StyleSync Works -->
+  <section class="ss-section bg-white border-bottom border-beige">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-6">
+          <span class="eyebrow mb-2">The Method</span>
+          <h2 class="display-5 mb-0">Three calm steps to an elevated daily ritual</h2>
+        </div>
+        <div class="col-lg-6 text-lg-end mt-3 mt-lg-0">
+          <p class="text-muted-ss mb-0 ms-lg-auto" style="max-width:440px;">
+            Transform cluttered mornings into effortless curation. StyleSync learns your silhouettes, colors, and calendar.
+          </p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="ss-card p-4 h-100 bg-cream border-beige">
+            <div class="ss-step-num mb-3">01</div>
+            <h4 class="font-serif fs-3 mb-2">Digitize Your Closet</h4>
+            <p class="text-muted-ss mb-3">Upload garment photos with instant previews, tags for season, fabric tone, and occasion.</p>
+            <a href="wardrobe.html" class="small fw-semibold text-dark text-decoration-none">Go to My Wardrobe <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-1">
+          <div class="ss-card p-4 h-100 bg-cream border-beige">
+            <div class="ss-step-num mb-3">02</div>
+            <h4 class="font-serif fs-3 mb-2">Match With AI Intelligence</h4>
+            <p class="text-muted-ss mb-3">Select your destination, weather, and preferred mood to unlock tailored outfit formulas with match scores.</p>
+            <a href="recommendations.html" class="small fw-semibold text-dark text-decoration-none">Launch AI Stylist <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 reveal reveal-delay-2">
+          <div class="ss-card p-4 h-100 bg-cream border-beige">
+            <div class="ss-step-num mb-3">03</div>
+            <h4 class="font-serif fs-3 mb-2">Schedule Your Week</h4>
+            <p class="text-muted-ss mb-3">Pin favorite combinations to Monday–Sunday, attach styling notes, and step out composed every day.</p>
+            <a href="planner.html" class="small fw-semibold text-dark text-decoration-none">Open Outfit Planner <i class="bi bi-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Outfits Section -->
+  <section class="ss-section bg-cream" id="trending">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+        <div>
+          <span class="eyebrow mb-2">Editor’s Selection</span>
+          <h2 class="display-5 mb-0">Trending Outfits</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2" id="homeOccasionFilters">
+          <button type="button" class="ss-filter-chip active" data-occ="All">All</button>
+          <button type="button" class="ss-filter-chip" data-occ="Work">Work</button>
+          <button type="button" class="ss-filter-chip" data-occ="Casual">Casual</button>
+          <button type="button" class="ss-filter-chip" data-occ="Evening">Evening</button>
+          <button type="button" class="ss-filter-chip" data-occ="Weekend">Weekend</button>
+          <button type="button" class="ss-filter-chip" data-occ="Streetwear">Streetwear</button>
+        </div>
+      </div>
+
+      <div class="row g-4" id="homeTrendingGrid"></div>
+
+      <div class="text-center mt-5">
+        <a href="recommendations.html" class="btn-ss btn-ss-outline">
+          Explore Full AI Lookbook <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Feature Split -->
+  <section class="ss-section bg-obsidian text-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <div class="position-relative">
+            <img src="assets/images/collection-essentials.jpg" alt="Curated Capsule Rack" class="img-fluid rounded-3 w-100" style="aspect-ratio:4/3;object-fit:cover;">
+            <div class="position-absolute bottom-0 start-0 m-3 p-3 rounded-2 bg-white text-dark shadow-lg d-none d-sm-block" style="max-width:230px;">
+              <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.14em;">Neutral Core</div>
+              <div class="font-serif fs-5 fw-semibold">Cream · Beige · Noir</div>
+              <div class="d-flex gap-1 mt-2">
+                <span class="ss-swatch" style="background:#FAF7F2;width:18px;height:18px;"></span>
+                <span class="ss-swatch" style="background:#E8DFD3;width:18px;height:18px;"></span>
+                <span class="ss-swatch" style="background:#B9A58B;width:18px;height:18px;"></span>
+                <span class="ss-swatch" style="background:#141210;width:18px;height:18px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal reveal-delay-1">
+          <span class="eyebrow mb-3" style="color:#D8C6AF;">Quiet Luxury Philosophy</span>
+          <h2 class="display-5 text-white mb-4">Less guesswork, more timeless cohesion.</h2>
+          <p class="mb-4" style="color:rgba(232,223,211,0.8);font-size:1rem;">
+            StyleSync pairs minimalist wardrobe science with refined editorial taste. Track wear frequency, identify versatile anchor pieces, and unlock dozens of combinations from garments you already own.
+          </p>
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="p-3 rounded-2" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+                <i class="bi bi-palette text-sand fs-4 mb-2 d-block"></i>
+                <div class="fw-semibold small mb-1">Tonal Palette Engine</div>
+                <div class="small" style="color:rgba(232,223,211,0.65);">Harmonizes warm neutrals & sharp monochromes.</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded-2" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+                <i class="bi bi-calendar2-check text-sand fs-4 mb-2 d-block"></i>
+                <div class="fw-semibold small mb-1">Smart Weekly Board</div>
+                <div class="small" style="color:rgba(232,223,211,0.65);">Plan daily outfits with weather & event notes.</div>
+              </div>
+            </div>
+          </div>
+          <a href="auth.html?mode=register" class="btn-ss btn-ss-light">Create Free Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fashion Collections -->
+  <section class="ss-section bg-cream-deep" id="collections">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="eyebrow eyebrow-no-line mb-2">Seasonal Editions</span>
+        <h2 class="display-5 mb-2">Curated Fashion Collections</h2>
+        <p class="text-muted-ss mx-auto" style="max-width:520px;">Explore timeless capsules designed around effortless layering, tactile fabrics, and neutral elegance.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal">
+          <a href="recommendations.html?occasion=Work" class="ss-collection-card">
+            <img src="assets/images/outfit-blazer-chic.jpg" alt="Architectural Workwear">
+            <div class="ss-collection-content">
+              <div class="small text-uppercase" style="font-size:0.68rem;letter-spacing:0.16em;opacity:0.85;">Collection 01</div>
+              <h4 class="font-serif text-white fs-3 mb-1">Modern Tailoring</h4>
+              <span class="small" style="opacity:0.85;">Explore Looks <i class="bi bi-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+          <a href="recommendations.html?occasion=Evening" class="ss-collection-card">
+            <img src="assets/images/outfit-evening-black.jpg" alt="Evening Poise">
+            <div class="ss-collection-content">
+              <div class="small text-uppercase" style="font-size:0.68rem;letter-spacing:0.16em;opacity:0.85;">Collection 02</div>
+              <h4 class="font-serif text-white fs-3 mb-1">Noir Evening</h4>
+              <span class="small" style="opacity:0.85;">Explore Looks <i class="bi bi-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+          <a href="recommendations.html?occasion=Weekend" class="ss-collection-card">
+            <img src="assets/images/outfit-weekend-knit.jpg" alt="Cashmere Weekend">
+            <div class="ss-collection-content">
+              <div class="small text-uppercase" style="font-size:0.68rem;letter-spacing:0.16em;opacity:0.85;">Collection 03</div>
+              <h4 class="font-serif text-white fs-3 mb-1">Soft Cashmere</h4>
+              <span class="small" style="opacity:0.85;">Explore Looks <i class="bi bi-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+          <a href="recommendations.html?occasion=Casual" class="ss-collection-card">
+            <img src="assets/images/outfit-mens-minimal.jpg" alt="Minimal Menswear">
+            <div class="ss-collection-content">
+              <div class="small text-uppercase" style="font-size:0.68rem;letter-spacing:0.16em;opacity:0.85;">Collection 04</div>
+              <h4 class="font-serif text-white fs-3 mb-1">Minimal Menswear</h4>
+              <span class="small" style="opacity:0.85;">Explore Looks <i class="bi bi-arrow-right ms-1"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Workspace Showcase (User & Admin) -->
+  <section class="ss-section bg-white border-top border-beige">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6 reveal">
+          <div class="ss-card p-5 h-100 bg-cream d-flex flex-column justify-content-between">
+            <div>
+              <span class="eyebrow mb-3">For Members</span>
+              <h3 class="display-6 mb-3">Your Personal Styling Studio</h3>
+              <p class="text-muted-ss mb-4">Manage uploaded garments, generate daily AI matches, bookmark favorite ensembles, and map out your entire week in a calm ivory workspace.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="dashboard.html" class="btn-ss btn-ss-dark btn-ss-sm">Open User Dashboard</a>
+              <a href="profile.html" class="btn-ss btn-ss-outline btn-ss-sm">Style Profile</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal reveal-delay-1">
+          <div class="ss-card p-5 h-100 bg-obsidian text-white d-flex flex-column justify-content-between border-0">
+            <div>
+              <span class="eyebrow mb-3" style="color:#D8C6AF;">For Fashion Curators</span>
+              <h3 class="display-6 text-white mb-3">Executive Admin Atelier</h3>
+              <p class="mb-4" style="color:rgba(232,223,211,0.78);">Oversee member accounts, organize wardrobe categories, publish curated outfits, monitor live analytics, and fine-tune AI engine settings.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="admin/dashboard.html" class="btn-ss btn-ss-light btn-ss-sm">Open Admin Dashboard</a>
+              <a href="admin/analytics.html" class="btn-ss btn-ss-outline-light btn-ss-sm">Analytics & Settings</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="ss-section-sm bg-beige border-top border-beige">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h3 class="font-serif display-6 mb-1">The Weekly Style Dispatch</h3>
+          <p class="text-muted-ss mb-0">Seasonal capsule guides, tonal styling formulas, and new StyleSync AI drops.</p>
+        </div>
+        <div class="col-lg-6">
+          <form id="newsletterForm" class="d-flex flex-column flex-sm-row gap-2">
+            <input type="email" id="newsletterEmail" class="form-control form-control-ss rounded-pill flex-grow-1" placeholder="Enter your email address" required>
+            <button type="submit" class="btn-ss btn-ss-dark">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ss-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a href="index.html" class="ss-brand ss-brand-light mb-3 d-inline-flex">
+            <span class="ss-brand-mark">S</span>
+            <span>StyleSync</span>
+          </a>
+          <p class="small mb-3" style="color:rgba(232,223,211,0.7);max-width:300px;">
+            An intelligent fashion platform designed to bring clarity, cohesion, and luxury calm to your everyday wardrobe.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#" class="btn-icon-circle bg-transparent border-secondary text-white"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="btn-icon-circle bg-transparent border-secondary text-white"><i class="bi bi-pinterest"></i></a>
+            <a href="#" class="btn-icon-circle bg-transparent border-secondary text-white"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>User Studio</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="dashboard.html">Overview</a></li>
+            <li><a href="wardrobe.html">My Wardrobe</a></li>
+            <li><a href="recommendations.html">AI Stylist</a></li>
+            <li><a href="planner.html">Outfit Planner</a></li>
+            <li><a href="favorites.html">Favorites</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Account</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="auth.html">Sign In</a></li>
+            <li><a href="auth.html?mode=register">Register</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Admin Atelier</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="admin/dashboard.html">Admin Dashboard</a></li>
+            <li><a href="admin/users.html">User Management</a></li>
+            <li><a href="admin/categories.html">Categories</a></li>
+            <li><a href="admin/outfits.html">Outfit Manager</a></li>
+            <li><a href="admin/analytics.html">Analytics & Settings</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Contact</h6>
+          <p class="small mb-1" style="color:rgba(232,223,211,0.7);">concierge@stylesync.ai</p>
+          <p class="small mb-0" style="color:rgba(232,223,211,0.7);">Paris · Milan · New York</p>
+        </div>
+      </div>
+      <div class="ss-footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>© 2026 StyleSync – AI Fashion Assistant. All rights reserved.</span>
+        <span>Demo Platform · Powered by localStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      let currentOcc = 'All';
+
+      function renderTrending() {
+        const grid = document.getElementById('homeTrendingGrid');
+        const outfits = StyleSyncStore.getOutfits().filter(o => o.status !== 'Draft');
+        const list = currentOcc === 'All' ? outfits.slice(0, 6) : outfits.filter(o => o.occasion === currentOcc);
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-12"><div class="ss-empty-state"><p class="mb-0 text-muted-ss">No outfits found for this occasion yet.</p></div></div>';
+          return;
+        }
+        grid.innerHTML = list.map((o, i) => `
+          <div class="col-md-6 col-lg-4 reveal is-visible reveal-delay-${i % 3}">
+            ${StyleSyncUI.outfitCardHTML(o)}
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('homeOccasionFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-occ]');
+        if (!btn) return;
+        document.querySelectorAll('#homeOccasionFilters .ss-filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentOcc = btn.getAttribute('data-occ');
+        renderTrending();
+      });
+
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if (email) {
+          StyleSyncUI.toast('Welcome to The Weekly Style Dispatch!', 'success');
+          e.target.reset();
+        }
+      });
+
+      document.addEventListener('stylesync:updated', renderTrending);
+      renderTrending();
+    })();
+  </script>
+</body>
+</html>
