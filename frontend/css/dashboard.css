@@ -1,0 +1,421 @@
+/* ==========================================================================
+   StyleSync – Dashboard Shells (User Studio & Admin Atelier)
+   Distinct yet unified aesthetics for User vs Admin experiences
+   ========================================================================== */
+
+.ss-app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--ss-cream);
+}
+
+/* Shared Sidebar Structure */
+.ss-sidebar {
+  width: 268px;
+  min-width: 268px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.15rem;
+  transition: transform 0.32s var(--ss-ease);
+  overflow-y: auto;
+}
+
+.ss-main {
+  flex: 1;
+  margin-left: 268px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: 74px;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  backdrop-filter: blur(12px);
+}
+
+.ss-content {
+  padding: 2rem;
+  flex: 1;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ss-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.45);
+  z-index: 1035;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.ss-sidebar-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ss-sidebar-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0 0.85rem;
+  margin: 1.35rem 0 0.5rem;
+}
+
+.ss-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--ss-radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.22s var(--ss-ease);
+  margin-bottom: 0.2rem;
+}
+.ss-sidebar-link i {
+  font-size: 1.08rem;
+  width: 20px;
+  text-align: center;
+}
+.ss-sidebar-count {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   USER DASHBOARD THEME – Warm Ivory Editorial Studio
+   ========================================================================== */
+.user-shell .ss-sidebar {
+  background: var(--ss-white);
+  border-right: 1px solid var(--ss-beige-border);
+}
+.user-shell .ss-sidebar-label {
+  color: var(--ss-muted-light);
+}
+.user-shell .ss-sidebar-link {
+  color: var(--ss-charcoal);
+}
+.user-shell .ss-sidebar-link:hover {
+  background: var(--ss-cream);
+  color: var(--ss-black);
+}
+.user-shell .ss-sidebar-link.active {
+  background: var(--ss-black);
+  color: var(--ss-white);
+}
+.user-shell .ss-sidebar-link.active .ss-sidebar-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--ss-white);
+}
+.user-shell .ss-sidebar-count {
+  background: var(--ss-cream-deep);
+  color: var(--ss-charcoal);
+}
+.user-shell .ss-topbar {
+  background: rgba(250, 247, 242, 0.88);
+  border-bottom: 1px solid var(--ss-beige-border);
+}
+.user-shell .ss-sidebar-footer {
+  margin-top: auto;
+  padding: 0.9rem;
+  background: var(--ss-cream);
+  border: 1px solid var(--ss-beige-border);
+  border-radius: var(--ss-radius-md);
+}
+
+/* ==========================================================================
+   ADMIN DASHBOARD THEME – Executive Obsidian Atelier
+   ========================================================================== */
+.admin-shell {
+  background-color: #F4F1EC;
+}
+.admin-shell .ss-sidebar {
+  background: var(--ss-black);
+  color: var(--ss-beige);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.admin-shell .ss-sidebar-label {
+  color: rgba(232, 223, 211, 0.45);
+}
+.admin-shell .ss-sidebar-link {
+  color: rgba(232, 223, 211, 0.78);
+}
+.admin-shell .ss-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ss-white);
+}
+.admin-shell .ss-sidebar-link.active {
+  background: var(--ss-cream);
+  color: var(--ss-black);
+  font-weight: 600;
+}
+.admin-shell .ss-sidebar-count {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ss-cream);
+}
+.admin-shell .ss-sidebar-link.active .ss-sidebar-count {
+  background: var(--ss-black);
+  color: var(--ss-white);
+}
+.admin-shell .ss-topbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--ss-beige-border);
+}
+.admin-shell .ss-sidebar-footer {
+  margin-top: auto;
+  padding: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--ss-radius-md);
+}
+
+/* Admin KPI badge */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(185, 165, 139, 0.2);
+  color: #E2D1BA;
+  border: 1px solid rgba(185, 165, 139, 0.35);
+}
+
+/* ==========================================================================
+   KPI & Stat Cards
+   ========================================================================== */
+.ss-kpi-card {
+  background: var(--ss-white);
+  border: 1px solid var(--ss-beige-border);
+  border-radius: var(--ss-radius-md);
+  padding: 1.4rem 1.5rem;
+  transition: all var(--ss-transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ss-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ss-shadow-md);
+  border-color: var(--ss-sand);
+}
+.ss-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  background: var(--ss-cream-deep);
+  color: var(--ss-black);
+}
+.admin-shell .ss-kpi-card.kpi-dark {
+  background: var(--ss-black);
+  color: var(--ss-white);
+  border-color: var(--ss-black);
+}
+.admin-shell .ss-kpi-card.kpi-dark .ss-kpi-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ss-beige);
+}
+.ss-kpi-value {
+  font-family: var(--ss-font-serif);
+  font-size: 2.3rem;
+  line-height: 1.05;
+  font-weight: 600;
+  margin-top: 0.7rem;
+}
+.ss-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ss-muted);
+}
+
+/* ==========================================================================
+   Tables (Clean Luxury Data Tables)
+   ========================================================================== */
+.ss-table-wrap {
+  background: var(--ss-white);
+  border: 1px solid var(--ss-beige-border);
+  border-radius: var(--ss-radius-md);
+  overflow: hidden;
+}
+.ss-table {
+  margin-bottom: 0;
+  width: 100%;
+  border-collapse: collapse;
+}
+.ss-table thead th {
+  background: var(--ss-cream);
+  color: var(--ss-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.2rem;
+  border-bottom: 1px solid var(--ss-beige-border);
+  white-space: nowrap;
+}
+.ss-table tbody td {
+  padding: 0.95rem 1.2rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ss-cream-deep);
+  font-size: 0.88rem;
+}
+.ss-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.ss-table tbody tr:hover {
+  background: rgba(250, 247, 242, 0.75);
+}
+
+.ss-table-thumb {
+  width: 48px;
+  height: 58px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px;
+  border: 1px solid var(--ss-beige-border);
+}
+
+/* ==========================================================================
+   Outfit Planner Calendar Grid
+   ========================================================================== */
+.ss-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.ss-day-col {
+  background: var(--ss-white);
+  border: 1px solid var(--ss-beige-border);
+  border-radius: var(--ss-radius-md);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  transition: all 0.25s var(--ss-ease);
+  overflow: hidden;
+}
+.ss-day-col.is-today {
+  border-color: var(--ss-black);
+  box-shadow: var(--ss-shadow-sm);
+}
+.ss-day-header {
+  padding: 0.85rem 0.9rem;
+  background: var(--ss-cream);
+  border-bottom: 1px solid var(--ss-beige-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ss-day-col.is-today .ss-day-header {
+  background: var(--ss-black);
+  color: var(--ss-white);
+}
+.ss-day-body {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6rem;
+}
+.ss-day-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed var(--ss-beige-border);
+  border-radius: var(--ss-radius-sm);
+  padding: 1rem 0.5rem;
+  color: var(--ss-muted-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ss-day-empty:hover {
+  border-color: var(--ss-black);
+  color: var(--ss-black);
+  background: var(--ss-cream);
+}
+
+/* Search Bar in Topbar */
+.ss-search-box {
+  position: relative;
+  min-width: 220px;
+}
+.ss-search-box i {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ss-muted);
+  font-size: 0.9rem;
+}
+.ss-search-box input {
+  padding-left: 2.35rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  height: 40px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1399.98px) {
+  .ss-week-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 991.98px) {
+  .ss-sidebar {
+    transform: translateX(-100%);
+  }
+  .ss-sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--ss-shadow-lg);
+  }
+  .ss-main {
+    margin-left: 0;
+  }
+  .ss-topbar {
+    padding: 0 1.25rem;
+  }
+  .ss-content {
+    padding: 1.25rem;
+  }
+  .ss-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 575.98px) {
+  .ss-week-grid {
+    grid-template-columns: 1fr;
+  }
+}
