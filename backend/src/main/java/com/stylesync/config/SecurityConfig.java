@@ -49,6 +49,8 @@ public class SecurityConfig {
                         .accessDeniedHandler(accessDeniedHandler)
                 )
                 .authorizeHttpRequests(auth -> auth
+                        // Public health check endpoint
+                        .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         // Public Auth endpoints
                         .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                         // Public read-only catalog endpoints for Homepage showcase
