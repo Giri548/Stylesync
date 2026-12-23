@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard – StyleSync</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="ss-app-shell user-shell">
+    <!-- Sidebar -->
+    <aside class="ss-sidebar" id="userSidebar"></aside>
+
+    <!-- Main Area -->
+    <div class="ss-main">
+      <!-- Topbar -->
+      <header class="ss-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn-icon-circle d-lg-none" data-sidebar-toggle><i class="bi bi-list"></i></button>
+          <div>
+            <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.16em;">Personal Studio</div>
+            <h1 class="font-serif fs-3 mb-0 lh-1">Good morning, <span data-user-name>Elena Rostova</span></h1>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="wardrobe.html?action=upload" class="btn-ss btn-ss-beige btn-ss-sm d-none d-sm-inline-flex">
+            <i class="bi bi-plus-lg"></i> Add Garment
+          </a>
+          <a href="recommendations.html" class="btn-ss btn-ss-dark btn-ss-sm">
+            <i class="bi bi-stars"></i> AI Match
+          </a>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="ss-content">
+        <!-- KPI Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Wardrobe Items</span>
+                <span class="ss-kpi-icon"><i class="bi bi-layers"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="kpiWardrobe">0</div>
+              <div class="small text-muted-ss mt-1"><span class="text-success fw-semibold"><i class="bi bi-arrow-up-short"></i>+2</span> added this week</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Saved Favorites</span>
+                <span class="ss-kpi-icon"><i class="bi bi-heart"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="kpiFavorites">0</div>
+              <div class="small text-muted-ss mt-1">Ready for quick scheduling</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Planned Days</span>
+                <span class="ss-kpi-icon"><i class="bi bi-calendar-check"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="kpiPlanned">0/7</div>
+              <div class="small text-muted-ss mt-1">Current week coverage</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Avg. AI Score</span>
+                <span class="ss-kpi-icon"><i class="bi bi-stars"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="kpiScore">95%</div>
+              <div class="small text-muted-ss mt-1">Neutral palette harmony</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Pick + Wardrobe Breakdown Chart -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="ss-card h-100 overflow-hidden">
+              <div class="row g-0 h-100">
+                <div class="col-md-5">
+                  <img id="todayPickImg" src="assets/images/outfit-blazer-chic.jpg" alt="Today's Pick" class="w-100 h-100 object-fit-cover" style="min-height:280px;object-position:center top;">
+                </div>
+                <div class="col-md-7 p-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                      <span class="eyebrow">Today’s AI Suggestion</span>
+                      <span class="ss-match-badge" id="todayPickScore"><i class="bi bi-stars"></i> 98% Match</span>
+                    </div>
+                    <h2 class="font-serif display-6 mb-2" id="todayPickTitle">Ivory Atelier Trench</h2>
+                    <p class="text-muted-ss small mb-3" id="todayPickNotes"></p>
+                    <div class="d-flex flex-wrap gap-2 mb-3" id="todayPickItems"></div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2 pt-3 border-top border-beige">
+                    <button type="button" class="btn-ss btn-ss-dark btn-ss-sm" id="todayPickScheduleBtn">
+                      <i class="bi bi-calendar-plus"></i> Schedule Today
+                    </button>
+                    <button type="button" class="btn-ss btn-ss-beige btn-ss-sm" id="todayPickInspectBtn">
+                      View Details
+                    </button>
+                    <button type="button" class="btn-ss btn-ss-ghost btn-ss-sm ms-auto" id="shufflePickBtn">
+                      <i class="bi bi-arrow-repeat"></i> Shuffle
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="ss-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.14em;">Wardrobe Mix</div>
+                  <h5 class="font-serif fs-3 mb-0">By Category</h5>
+                </div>
+                <a href="wardrobe.html" class="small text-muted-ss text-decoration-none">Manage</a>
+              </div>
+              <div class="flex-grow-1 d-flex align-items-center justify-content-center" style="min-height:210px;">
+                <canvas id="userWardrobeChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly Preview Strip -->
+        <div class="ss-card p-4 mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.14em;">Calendar Snapshot</div>
+              <h4 class="font-serif fs-3 mb-0">This Week’s Outfit Lineup</h4>
+            </div>
+            <a href="planner.html" class="btn-ss btn-ss-outline btn-ss-sm">Open Full Planner</a>
+          </div>
+          <div class="row g-2" id="dashboardWeekStrip"></div>
+        </div>
+
+        <!-- Recent Wardrobe & Style Suggestions -->
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="ss-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h4 class="font-serif fs-3 mb-0">Recently Added Pieces</h4>
+                <a href="wardrobe.html" class="small fw-semibold text-dark text-decoration-none">View All <i class="bi bi-arrow-right"></i></a>
+              </div>
+              <div class="row g-3" id="recentWardrobeGrid"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="ss-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h4 class="font-serif fs-3 mb-0">Quick Styling Activity</h4>
+                <span class="ss-pill">Live</span>
+              </div>
+              <ul class="list-unstyled mb-0" id="userActivityList"></ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      document.getElementById('userSidebar').innerHTML = StyleSyncUI.userSidebarHTML('dashboard');
+      StyleSyncUI.initSidebarToggle();
+      StyleSyncUI.renderSidebarUserCard();
+      StyleSyncUI.renderUserSidebarCounts();
+
+      let pickIndex = 0;
+      let chartInstance = null;
+
+      function renderTodayPick() {
+        const outfits = StyleSyncStore.getOutfits();
+        if (!outfits.length) return;
+        const pick = outfits[pickIndex % outfits.length];
+        document.getElementById('todayPickImg').src = StyleSyncStore.resolveImg(pick.image);
+        document.getElementById('todayPickTitle').textContent = pick.title;
+        document.getElementById('todayPickNotes').textContent = pick.notes;
+        document.getElementById('todayPickScore').innerHTML = `<i class="bi bi-stars"></i> ${pick.matchScore}% Match`;
+        document.getElementById('todayPickItems').innerHTML = (pick.items || [])
+          .slice(0, 4)
+          .map(it => `<span class="ss-pill">${StyleSyncUI.escapeHtml(it)}</span>`)
+          .join('');
+        document.getElementById('todayPickScheduleBtn').onclick = () => StyleSyncUI.openQuickPlan(pick.id, StyleSyncUI.todayDayName());
+        document.getElementById('todayPickInspectBtn').onclick = () => StyleSyncUI.openOutfitDetail(pick.id);
+      }
+
+      document.getElementById('shufflePickBtn').addEventListener('click', () => {
+        pickIndex++;
+        renderTodayPick();
+        StyleSyncUI.toast('Generated a fresh look suggestion!', 'info');
+      });
+
+      function renderDashboard() {
+        const db = StyleSyncStore.getDB();
+        document.getElementById('kpiWardrobe').textContent = db.wardrobe.length;
+        document.getElementById('kpiFavorites').textContent = db.favorites.length;
+        document.getElementById('kpiPlanned').textContent = `${db.planner.length}/7`;
+        const avg = db.outfits.length
+          ? Math.round(db.outfits.reduce((s, o) => s + (o.matchScore || 90), 0) / db.outfits.length)
+          : 0;
+        document.getElementById('kpiScore').textContent = `${avg}%`;
+
+        // Week strip
+        const todayName = StyleSyncUI.todayDayName();
+        document.getElementById('dashboardWeekStrip').innerHTML = StyleSyncStore.DAYS.map(day => {
+          const entry = db.planner.find(p => p.day === day);
+          const outfit = entry ? db.outfits.find(o => o.id === entry.outfitId) : null;
+          const isToday = day === todayName;
+          return `
+            <div class="col-6 col-sm-4 col-lg">
+              <a href="planner.html" class="text-decoration-none d-block p-2 rounded-2 h-100 border ${isToday ? 'border-dark bg-cream' : 'border-beige bg-white'}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small fw-semibold text-dark">${day.slice(0, 3)}</span>
+                  ${isToday ? '<span class="badge rounded-pill text-bg-dark" style="font-size:0.58rem;">Today</span>' : ''}
+                </div>
+                ${outfit
+                  ? `<img src="${StyleSyncStore.resolveImg(outfit.image)}" alt="${StyleSyncUI.escapeHtml(outfit.title)}" class="w-100 rounded mb-1" style="height:84px;object-fit:cover;object-position:center top;">
+                     <div class="small text-dark fw-medium text-truncate">${StyleSyncUI.escapeHtml(outfit.title)}</div>`
+                  : `<div class="d-flex align-items-center justify-content-center rounded bg-cream-deep text-muted-ss small" style="height:84px;"><i class="bi bi-plus-circle"></i></div>
+                     <div class="small text-muted-ss text-center mt-1">Unplanned</div>`}
+              </a>
+            </div>`;
+        }).join('');
+
+        // Recent Wardrobe
+        document.getElementById('recentWardrobeGrid').innerHTML = db.wardrobe.slice(0, 4).map(item => `
+          <div class="col-6 col-sm-3">
+            <a href="wardrobe.html" class="text-decoration-none d-block">
+              <div class="rounded-2 overflow-hidden border border-beige mb-2" style="aspect-ratio:3/4;">
+                <img src="${StyleSyncStore.resolveImg(item.image)}" alt="${StyleSyncUI.escapeHtml(item.name)}" class="w-100 h-100 object-fit-cover">
+              </div>
+              <div class="small fw-semibold text-dark text-truncate">${StyleSyncUI.escapeHtml(item.name)}</div>
+              <div class="text-muted-ss" style="font-size:0.74rem;">${StyleSyncUI.escapeHtml(item.category)}</div>
+            </a>
+          </div>`).join('');
+
+        // Activity
+        const iconMap = { favorite: 'bi-heart-fill', upload: 'bi-cloud-arrow-up', ai: 'bi-stars', planner: 'bi-calendar-check', admin: 'bi-shield-check' };
+        document.getElementById('userActivityList').innerHTML = db.activityLog.slice(0, 5).map(a => `
+          <li class="d-flex align-items-start gap-3 py-2 border-bottom border-beige">
+            <span class="ss-kpi-icon flex-shrink-0" style="width:34px;height:34px;font-size:0.9rem;"><i class="bi ${iconMap[a.type] || 'bi-dot'}"></i></span>
+            <div class="min-w-0">
+              <div class="small text-dark">${StyleSyncUI.escapeHtml(a.text)}</div>
+              <div class="text-muted-ss" style="font-size:0.74rem;">${StyleSyncUI.escapeHtml(a.time)}</div>
+            </div>
+          </li>`).join('');
+
+        // Doughnut Chart
+        const counts = {};
+        db.wardrobe.forEach(w => { counts[w.category] = (counts[w.category] || 0) + 1; });
+        const ctx = document.getElementById('userWardrobeChart');
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(counts),
+            datasets: [{
+              data: Object.values(counts),
+              backgroundColor: ['#141210', '#B9A58B', '#E8DFD3', '#6E655B', '#D5C3AA', '#3A342F'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 10, padding: 12, font: { family: 'DM Sans', size: 11 }, color: '#322D28' }
+              }
+            }
+          }
+        });
+      }
+
+      renderTodayPick();
+      renderDashboard();
+      document.addEventListener('stylesync:updated', () => {
+        StyleSyncUI.renderUserSidebarCounts();
+        renderDashboard();
+      });
+    })();
+  </script>
+</body>
+</html>
