@@ -145,8 +145,18 @@
 
     initNavbarScroll() {
       const nav = document.querySelector('.ss-navbar');
-      if (!nav) return;
-      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 36);
+      let bar = document.querySelector('.ss-scroll-progress');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'ss-scroll-progress';
+        document.body.appendChild(bar);
+      }
+      const onScroll = () => {
+        if (nav) nav.classList.toggle('scrolled', window.scrollY > 36);
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+        bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     },
@@ -431,6 +441,9 @@
           // Update all buttons for that id
           document.querySelectorAll(`[data-fav-toggle="${id}"]`).forEach((b) => {
             b.classList.toggle('is-active', added);
+            b.classList.remove('pop');
+            void b.offsetWidth;
+            b.classList.add('pop');
             const icon = b.querySelector('i');
             if (icon) {
               icon.classList.toggle('bi-heart-fill', added);
