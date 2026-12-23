@@ -1,5 +1,7 @@
 # StyleSync – AI Fashion Assistant Backend
 
+[![Backend CI](https://github.com/Giri548/Stylesync/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/Giri548/Stylesync/actions/workflows/backend-ci.yml)
+
 Complete REST API backend built with **Java 17, Spring Boot 3.2.5, Spring Web, Spring Data JPA, Spring Security (JWT + BCrypt), Jakarta Validation, and MySQL 8**.
 
 ---
@@ -9,19 +11,25 @@ Complete REST API backend built with **Java 17, Spring Boot 3.2.5, Spring Web, S
 ```text
 backend/
 ├── pom.xml
+├── Dockerfile
+├── .dockerignore
+├── .env.example
 ├── database/schema.sql
-└── src/main/
-    ├── resources/application.properties
-    └── java/com/stylesync/
-        ├── StyleSyncApplication.java
-        ├── config/       # SecurityConfig, CorsConfig, WebMvcConfig, DataInitializer
-        ├── controller/   # 8 REST Controllers (/api/auth, users, categories, wardrobe, recommendations, planner, favorites, admin)
-        ├── dto/          # Request/Response DTOs with Bean Validation & ApiResponse<T>
-        ├── entity/       # 8 MySQL tables + RoleName enum
-        ├── exception/    # Custom exceptions + GlobalExceptionHandler
-        ├── repository/   # Spring Data JPA repositories with filter queries
-        ├── security/     # JwtService, JwtAuthenticationFilter, CustomUserDetailsService
-        └── service/      # Business logic, FileStorageService, RecommendationStrategy + RuleBasedEngine
+└── src/
+    ├── main/
+    │   ├── resources/application.properties
+    │   └── java/com/stylesync/
+    │       ├── StyleSyncApplication.java
+    │       ├── config/       # SecurityConfig, CorsConfig, WebMvcConfig, DataInitializer
+    │       ├── controller/   # 9 REST Controllers (/api/health, auth, users, categories, wardrobe, recommendations, planner, favorites, admin)
+    │       ├── dto/          # Request/Response DTOs with Bean Validation & ApiResponse<T>
+    │       ├── entity/       # 8 MySQL tables + RoleName enum
+    │       ├── exception/    # Custom exceptions + GlobalExceptionHandler
+    │       ├── repository/   # Spring Data JPA repositories with filter queries
+    │       ├── security/     # JwtService, JwtAuthenticationFilter, CustomUserDetailsService
+    │       └── service/      # Business logic, FileStorageService, RecommendationStrategy + RuleBasedEngine
+    └── test/
+        └── java/com/stylesync/ # JUnit 5 unit tests (ApiResponse, JwtService, FileStorageService)
 ```
 
 ---
@@ -34,12 +42,7 @@ backend/
    mysql -u root -p < backend/database/schema.sql
    ```
    *(The app also auto-creates `stylesync_db` and tables via `createDatabaseIfNotExist=true` and `spring.jpa.hibernate.ddl-auto=update`.)*
-3. Configure credentials via environment variables or edit `src/main/resources/application.properties`:
-   ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/stylesync_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-   spring.datasource.username=root
-   spring.datasource.password=YOUR_MYSQL_PASSWORD
-   ```
+3. Copy `.env.example` to `.env` or export environment variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ORIGINS`).
 
 ### Auto-Seeded Demo Accounts (via `DataInitializer`)
 | Role  | Email | Password |
@@ -50,6 +53,18 @@ backend/
 ---
 
 ## How to Run
+
+### Option 1: Docker Compose (Recommended)
+
+From the repository root:
+
+```bash
+docker compose up --build
+```
+
+This starts MySQL 8 (initialized with `backend/database/schema.sql`) and the StyleSync backend container on **`http://localhost:8080`**.
+
+### Option 2: Local Maven
 
 ```bash
 cd backend
@@ -64,7 +79,34 @@ mvn clean package -DskipTests
 java -jar target/stylesync-backend-1.0.0.jar
 ```
 
-The API starts on **`http://localhost:8080`**.
+Verify the server is running:
+
+```bash
+curl http://localhost:8080/api/health
+```
+
+---
+
+## Testing & CI
+
+Run unit tests locally with Maven (no MySQL instance required for unit tests):
+
+```bash
+cd backend
+mvn clean test
+```
+
+GitHub Actions (`.github/workflows/backend-ci.yml`) automatically compiles the backend and runs `mvn -B clean test` on every push and pull request touching `backend/**`.
+
+---
+
+## Security Highlights
+
+- Stateless JWT authentication (`HS256`+) with BCrypt password hashing and role-based access control (`ROLE_USER`, `ROLE_ADMIN`).
+- Hardened HTTP response headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`).
+- Sanitized 500 error responses via `GlobalExceptionHandler` (internal details logged server-side via SLF4J, never exposed to clients).
+- Static `/uploads/**` assets served with public 7-day cache control headers.
+- File upload validation enforcing allowed image extensions, MIME types, size limits, and path-traversal protection.
 
 ---
 
@@ -83,6 +125,11 @@ All responses use a consistent JSON envelope:
 
 Send JWT tokens in protected requests via header:
 `Authorization: Bearer <token>`
+
+### 0. Health Check (`/api/health`)
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET | `/api/health` | Public | Returns service health status, app name, and UTC timestamp |
 
 ### 1. Authentication (`/api/auth`)
 | Method | Endpoint | Auth | Description |
@@ -188,13 +235,6 @@ async function apiRequest(path, options = {}) {
   if (!res.ok) throw new Error(json.message || 'API request failed');
   return json.data;
 }
-
-// Example: Login
-const { token, user } = await apiRequest('/auth/login', {
-  method: 'POST',
-  body: JSON.stringify({ email: 'elena@stylesync.ai', password: 'password123' })
-});
-localStorage.setItem('stylesync_jwt', token);
 ```
 
 ---
