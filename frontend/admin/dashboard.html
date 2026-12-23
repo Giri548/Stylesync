@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – StyleSync</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="ss-app-shell admin-shell">
+    <aside class="ss-sidebar" id="adminSidebar"></aside>
+
+    <div class="ss-main">
+      <header class="ss-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn-icon-circle d-lg-none" data-sidebar-toggle><i class="bi bi-list"></i></button>
+          <div>
+            <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.16em;">Executive Atelier</div>
+            <h1 class="font-serif fs-3 mb-0 lh-1">Admin Dashboard</h1>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="outfits.html?action=add" class="btn-ss btn-ss-beige btn-ss-sm d-none d-sm-inline-flex">
+            <i class="bi bi-plus-lg"></i> New Outfit
+          </a>
+          <a href="analytics.html" class="btn-ss btn-ss-dark btn-ss-sm">
+            <i class="bi bi-sliders"></i> Settings
+          </a>
+        </div>
+      </header>
+
+      <main class="ss-content">
+        <!-- KPI Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card kpi-dark">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label" style="color:rgba(232,223,211,0.7);">Total Members</span>
+                <span class="ss-kpi-icon"><i class="bi bi-people"></i></span>
+              </div>
+              <div class="ss-kpi-value text-white" id="akUsers">0</div>
+              <div class="small mt-1" style="color:#D8C6AF;"><i class="bi bi-arrow-up-short"></i>18.4% vs last month</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Curated Outfits</span>
+                <span class="ss-kpi-icon"><i class="bi bi-columns-gap"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="akOutfits">0</div>
+              <div class="small text-muted-ss mt-1"><span id="akFeaturedCount">0</span> featured on homepage</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Categories</span>
+                <span class="ss-kpi-icon"><i class="bi bi-tags"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="akCategories">0</div>
+              <div class="small text-muted-ss mt-1">Active taxonomy groups</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="ss-kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="ss-kpi-label">Uploaded Pieces</span>
+                <span class="ss-kpi-icon"><i class="bi bi-layers"></i></span>
+              </div>
+              <div class="ss-kpi-value" id="akWardrobe">0</div>
+              <div class="small text-muted-ss mt-1">Avg. AI match: <strong id="akAvgMatch">95%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-8">
+            <div class="ss-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.14em;">Engagement Trends</div>
+                  <h4 class="font-serif fs-3 mb-0">AI Outfit Matches & Uploads</h4>
+                </div>
+                <span class="ss-pill">Last 6 Months</span>
+              </div>
+              <div style="height:260px;">
+                <canvas id="adminGrowthChart"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="ss-card p-4 h-100 d-flex flex-column">
+              <div class="mb-3">
+                <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.14em;">Look Distribution</div>
+                <h4 class="font-serif fs-3 mb-0">Outfits by Occasion</h4>
+              </div>
+              <div class="flex-grow-1" style="min-height:220px;">
+                <canvas id="adminOccasionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Users & Recent Activity -->
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="ss-table-wrap h-100">
+              <div class="p-3 px-4 border-bottom border-beige d-flex align-items-center justify-content-between">
+                <h4 class="font-serif fs-3 mb-0">Recent Members</h4>
+                <a href="users.html" class="small fw-semibold text-dark text-decoration-none">Manage All <i class="bi bi-arrow-right"></i></a>
+              </div>
+              <div class="table-responsive">
+                <table class="ss-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Role</th>
+                      <th>Aesthetic</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminRecentUsers"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="ss-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h4 class="font-serif fs-3 mb-0">Platform Activity</h4>
+                <span class="ss-pill ss-pill-success">Healthy</span>
+              </div>
+              <ul class="list-unstyled mb-0" id="adminActivityFeed"></ul>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    (function () {
+      document.getElementById('adminSidebar').innerHTML = StyleSyncUI.adminSidebarHTML('dashboard');
+      StyleSyncUI.initSidebarToggle();
+      StyleSyncUI.renderAdminSidebarCounts();
+
+      const db = StyleSyncStore.getDB();
+      document.getElementById('akUsers').textContent = db.users.length;
+      document.getElementById('akOutfits').textContent = db.outfits.length;
+      document.getElementById('akFeaturedCount').textContent = db.outfits.filter(o => o.featured).length;
+      document.getElementById('akCategories').textContent = db.categories.length;
+      document.getElementById('akWardrobe').textContent = db.wardrobe.length;
+      const avg = db.outfits.length ? Math.round(db.outfits.reduce((s, o) => s + (o.matchScore || 90), 0) / db.outfits.length) : 0;
+      document.getElementById('akAvgMatch').textContent = `${avg}%`;
+
+      // Recent users table
+      document.getElementById('adminRecentUsers').innerHTML = db.users.slice(0, 5).map(u => `
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="${StyleSyncStore.resolveImg(u.avatar)}" alt="" class="ss-avatar" style="width:36px;height:36px;">
+              <div>
+                <div class="fw-semibold small">${StyleSyncUI.escapeHtml(u.name)}</div>
+                <div class="text-muted-ss" style="font-size:0.74rem;">${StyleSyncUI.escapeHtml(u.email)}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="ss-pill ${u.role === 'Admin' ? 'ss-pill-dark' : ''}">${u.role}</span></td>
+          <td class="small text-muted-ss">${StyleSyncUI.escapeHtml(u.stylePreference || 'Minimalist')}</td>
+          <td><span class="ss-pill ${u.status === 'Active' ? 'ss-pill-success' : 'ss-pill-warning'}">${u.status}</span></td>
+        </tr>`).join('');
+
+      // Activity feed
+      const iconMap = { favorite: 'bi-heart-fill', upload: 'bi-cloud-arrow-up', ai: 'bi-stars', planner: 'bi-calendar-check', admin: 'bi-shield-check' };
+      document.getElementById('adminActivityFeed').innerHTML = db.activityLog.slice(0, 6).map(a => `
+        <li class="d-flex align-items-start gap-3 py-2 border-bottom border-beige">
+          <span class="ss-kpi-icon flex-shrink-0" style="width:34px;height:34px;font-size:0.88rem;"><i class="bi ${iconMap[a.type] || 'bi-dot'}"></i></span>
+          <div>
+            <div class="small text-dark">${StyleSyncUI.escapeHtml(a.text)}</div>
+            <div class="text-muted-ss" style="font-size:0.73rem;">${StyleSyncUI.escapeHtml(a.time)}</div>
+          </div>
+        </li>`).join('');
+
+      // Growth Line Chart
+      new Chart(document.getElementById('adminGrowthChart'), {
+        type: 'line',
+        data: {
+          labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [
+            {
+              label: 'AI Matches',
+              data: [420, 610, 780, 940, 1210, 1480],
+              borderColor: '#141210',
+              backgroundColor: 'rgba(20, 18, 16, 0.08)',
+              fill: true,
+              tension: 0.38,
+              borderWidth: 2.2,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#141210'
+            },
+            {
+              label: 'Wardrobe Uploads',
+              data: [210, 340, 410, 560, 690, 840],
+              borderColor: '#B9A58B',
+              backgroundColor: 'rgba(185, 165, 139, 0.14)',
+              fill: true,
+              tension: 0.38,
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#B9A58B'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 10, font: { family: 'Plus Jakarta Sans', size: 11 } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#766D63' } },
+            y: { grid: { color: '#EFEAE2' }, ticks: { color: '#766D63' } }
+          }
+        }
+      });
+
+      // Occasion Doughnut
+      const occCounts = {};
+      db.outfits.forEach(o => { occCounts[o.occasion] = (occCounts[o.occasion] || 0) + 1; });
+      new Chart(document.getElementById('adminOccasionChart'), {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(occCounts),
+          datasets: [{
+            data: Object.values(occCounts),
+            backgroundColor: ['#141210', '#B9A58B', '#E8DFD3', '#6E655B', '#D5C3AA', '#3A342F'],
+            borderColor: '#FFFFFF',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, font: { family: 'Plus Jakarta Sans', size: 11 } } }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

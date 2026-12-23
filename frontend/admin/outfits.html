@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outfit Management – StyleSync Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="ss-app-shell admin-shell">
+    <aside class="ss-sidebar" id="adminSidebar"></aside>
+
+    <div class="ss-main">
+      <header class="ss-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn-icon-circle d-lg-none" data-sidebar-toggle><i class="bi bi-list"></i></button>
+          <div>
+            <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.16em;">Admin Atelier</div>
+            <h1 class="font-serif fs-3 mb-0 lh-1">Outfit Management</h1>
+          </div>
+        </div>
+        <button type="button" class="btn-ss btn-ss-dark btn-ss-sm" id="addOutfitBtn">
+          <i class="bi bi-plus-lg"></i> Add Curated Look
+        </button>
+      </header>
+
+      <main class="ss-content">
+        <div class="ss-card p-3 mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <div class="ss-search-box w-100">
+                <i class="bi bi-search"></i>
+                <input type="text" id="outfitSearch" class="form-control form-control-ss" placeholder="Search looks by title, style, or piece...">
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <select id="outfitOccFilter" class="form-select form-select-ss rounded-pill py-2" style="height:40px;font-size:0.84rem;">
+                <option value="All">All Occasions</option>
+                <option value="Work">Work</option>
+                <option value="Casual">Casual</option>
+                <option value="Evening">Evening</option>
+                <option value="Weekend">Weekend</option>
+                <option value="Party">Party</option>
+                <option value="Streetwear">Streetwear</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <select id="outfitStatusFilter" class="form-select form-select-ss rounded-pill py-2" style="height:40px;font-size:0.84rem;">
+                <option value="All">All Status</option>
+                <option value="Published">Published</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </div>
+            <div class="col-md-2 text-md-end small text-muted-ss fw-medium" id="outfitCountLabel">0 outfits</div>
+          </div>
+        </div>
+
+        <div class="ss-table-wrap">
+          <div class="table-responsive">
+            <table class="ss-table">
+              <thead>
+                <tr>
+                  <th>Outfit</th>
+                  <th>Occasion</th>
+                  <th>Style</th>
+                  <th>AI Score</th>
+                  <th>Featured</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="outfitsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Outfit Modal -->
+  <div class="modal fade" id="outfitModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-content-ss">
+        <div class="modal-header">
+          <h4 class="font-serif fs-3 mb-0" id="outfitModalTitle">Add Curated Outfit</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="outfitForm" novalidate>
+          <div class="modal-body">
+            <input type="hidden" id="omId">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <label class="form-label form-label-ss">Editorial Photo</label>
+                <div class="ss-dropzone mb-2" id="omDropzone">
+                  <input type="file" id="omFileInput" accept="image/*" class="d-none">
+                  <img id="omImgPreview" src="" alt="Preview" class="ss-dropzone-preview d-none mb-2">
+                  <div class="ss-dropzone-placeholder py-4">
+                    <i class="bi bi-image fs-1 text-sand d-block mb-2"></i>
+                    <div class="small fw-semibold">Upload look photo</div>
+                    <div class="text-muted-ss" style="font-size:0.74rem;">JPG, PNG, WEBP</div>
+                  </div>
+                </div>
+                <input type="text" id="omImgUrl" class="form-control form-control-ss form-control-sm" placeholder="Or paste image URL">
+              </div>
+              <div class="col-md-7">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label form-label-ss">Outfit Title *</label>
+                    <input type="text" id="omTitle" class="form-control form-control-ss" placeholder="e.g., Sculpted Ivory Atelier" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label form-label-ss">Occasion</label>
+                    <select id="omOccasion" class="form-select form-select-ss">
+                      <option>Work</option><option>Casual</option><option>Evening</option>
+                      <option>Weekend</option><option>Party</option><option>Streetwear</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label form-label-ss">Style</label>
+                    <select id="omStyle" class="form-select form-select-ss">
+                      <option>Quiet Luxury</option><option>Minimalist</option><option>Classic</option>
+                      <option>Editorial</option><option>Romantic</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label form-label-ss">Season</label>
+                    <select id="omSeason" class="form-select form-select-ss">
+                      <option>All Season</option><option>Spring</option><option>Summer</option>
+                      <option>Autumn</option><option>Winter</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label form-label-ss">Match %</label>
+                    <input type="number" id="omScore" class="form-control form-control-ss" min="50" max="99" value="94">
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label form-label-ss">Status</label>
+                    <select id="omStatus" class="form-select form-select-ss">
+                      <option value="Published">Published</option>
+                      <option value="Draft">Draft</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label form-label-ss">Pieces (comma separated)</label>
+                    <input type="text" id="omItems" class="form-control form-control-ss" placeholder="Ivory Blazer, Silk Camisole, Black Trousers">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label form-label-ss">Stylist Notes</label>
+                    <textarea id="omNotes" rows="2" class="form-control form-control-ss" placeholder="Editorial styling guidance..."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="omFeatured">
+                      <label class="form-check-label small" for="omFeatured">Feature this look on the public homepage</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-ss btn-ss-beige btn-ss-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-ss btn-ss-dark btn-ss-sm">Save Outfit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script>
+    (function () {
+      document.getElementById('adminSidebar').innerHTML = StyleSyncUI.adminSidebarHTML('outfits');
+      StyleSyncUI.initSidebarToggle();
+      StyleSyncUI.renderAdminSidebarCounts();
+
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('outfitModal'));
+      let uploadedDataUrl = '';
+
+      StyleSyncUI.bindDropzone(
+        document.getElementById('omDropzone'),
+        document.getElementById('omFileInput'),
+        document.getElementById('omImgPreview'),
+        (url) => { uploadedDataUrl = url; }
+      );
+      document.getElementById('omImgUrl').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          uploadedDataUrl = val;
+          const prev = document.getElementById('omImgPreview');
+          prev.src = val;
+          prev.classList.remove('d-none');
+          document.querySelector('#omDropzone .ss-dropzone-placeholder').classList.add('d-none');
+        }
+      });
+
+      function renderOutfits() {
+        const q = document.getElementById('outfitSearch').value.trim().toLowerCase();
+        const occ = document.getElementById('outfitOccFilter').value;
+        const status = document.getElementById('outfitStatusFilter').value;
+
+        let list = StyleSyncStore.getOutfits();
+        if (occ !== 'All') list = list.filter(o => o.occasion === occ);
+        if (status !== 'All') list = list.filter(o => o.status === status);
+        if (q) list = list.filter(o => `${o.title} ${o.style} ${o.occasion} ${(o.items || []).join(' ')}`.toLowerCase().includes(q));
+
+        document.getElementById('outfitCountLabel').textContent = `${list.length} outfit${list.length === 1 ? '' : 's'}`;
+        document.getElementById('outfitsTableBody').innerHTML = list.length ? list.map(o => `
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <img src="${StyleSyncStore.resolveImg(o.image)}" alt="" class="ss-table-thumb">
+                <div>
+                  <div class="fw-semibold font-serif fs-5 lh-sm">${StyleSyncUI.escapeHtml(o.title)}</div>
+                  <div class="small text-muted-ss">${StyleSyncUI.escapeHtml(o.season)} · ${(o.items || []).length} pieces</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="ss-pill">${StyleSyncUI.escapeHtml(o.occasion)}</span></td>
+            <td class="small">${StyleSyncUI.escapeHtml(o.style)}</td>
+            <td class="small fw-semibold">${o.matchScore}%</td>
+            <td>
+              <button type="button" class="btn btn-link p-0 text-decoration-none" data-toggle-feat="${o.id}" title="Toggle featured">
+                <i class="bi ${o.featured ? 'bi-star-fill text-warning' : 'bi-star text-muted-ss'} fs-5"></i>
+              </button>
+            </td>
+            <td><span class="ss-pill ${o.status === 'Published' ? 'ss-pill-success' : 'ss-pill-warning'}">${o.status}</span></td>
+            <td class="text-end text-nowrap">
+              <button type="button" class="btn-icon-circle me-1" style="width:32px;height:32px;" data-edit-out="${o.id}" title="Edit"><i class="bi bi-pencil"></i></button>
+              <button type="button" class="btn-icon-circle" style="width:32px;height:32px;" data-del-out="${o.id}" title="Delete"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>`).join('') : `<tr><td colspan="7" class="text-center py-4 text-muted-ss">No outfits match your filters.</td></tr>`;
+      }
+
+      function resetForm() {
+        document.getElementById('outfitForm').reset();
+        document.getElementById('outfitForm').classList.remove('was-validated');
+        document.getElementById('omId').value = '';
+        uploadedDataUrl = '';
+        const prev = document.getElementById('omImgPreview');
+        prev.src = '';
+        prev.classList.add('d-none');
+        document.querySelector('#omDropzone .ss-dropzone-placeholder').classList.remove('d-none');
+      }
+
+      document.getElementById('addOutfitBtn').addEventListener('click', () => {
+        resetForm();
+        document.getElementById('outfitModalTitle').textContent = 'Add Curated Outfit';
+        modal.show();
+      });
+
+      document.getElementById('outfitsTableBody').addEventListener('click', (e) => {
+        const featBtn = e.target.closest('[data-toggle-feat]');
+        if (featBtn) {
+          const o = StyleSyncStore.getOutfitById(featBtn.dataset.toggleFeat);
+          if (o) {
+            StyleSyncStore.updateOutfit(o.id, { featured: !o.featured });
+            StyleSyncUI.toast(o.featured ? 'Removed from featured.' : 'Marked as featured!', 'info');
+            renderOutfits();
+          }
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-out]');
+        if (editBtn) {
+          const o = StyleSyncStore.getOutfitById(editBtn.dataset.editOut);
+          if (!o) return;
+          resetForm();
+          document.getElementById('outfitModalTitle').textContent = 'Edit Curated Outfit';
+          document.getElementById('omId').value = o.id;
+          document.getElementById('omTitle').value = o.title;
+          document.getElementById('omOccasion').value = o.occasion;
+          document.getElementById('omStyle').value = o.style;
+          document.getElementById('omSeason').value = o.season;
+          document.getElementById('omScore').value = o.matchScore || 94;
+          document.getElementById('omStatus').value = o.status || 'Published';
+          document.getElementById('omItems').value = (o.items || []).join(', ');
+          document.getElementById('omNotes').value = o.notes || '';
+          document.getElementById('omFeatured').checked = !!o.featured;
+          uploadedDataUrl = o.image;
+          const prev = document.getElementById('omImgPreview');
+          prev.src = StyleSyncStore.resolveImg(o.image);
+          prev.classList.remove('d-none');
+          document.querySelector('#omDropzone .ss-dropzone-placeholder').classList.add('d-none');
+          modal.show();
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-out]');
+        if (delBtn) {
+          const id = delBtn.dataset.delOut;
+          StyleSyncUI.confirmAction('Delete Outfit', 'Remove this outfit from the catalog, user favorites, and planners?', 'Delete', () => {
+            StyleSyncStore.deleteOutfit(id);
+            StyleSyncUI.toast('Outfit deleted.', 'info');
+            StyleSyncUI.renderAdminSidebarCounts();
+            renderOutfits();
+          });
+        }
+      });
+
+      document.getElementById('outfitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!e.target.checkValidity()) {
+          e.target.classList.add('was-validated');
+          return;
+        }
+        const payload = {
+          title: document.getElementById('omTitle').value.trim(),
+          occasion: document.getElementById('omOccasion').value,
+          style: document.getElementById('omStyle').value,
+          season: document.getElementById('omSeason').value,
+          matchScore: Number(document.getElementById('omScore').value) || 92,
+          status: document.getElementById('omStatus').value,
+          items: document.getElementById('omItems').value.split(',').map(s => s.trim()).filter(Boolean),
+          notes: document.getElementById('omNotes').value.trim(),
+          featured: document.getElementById('omFeatured').checked,
+          palette: ['#E8DFD3', '#FFFFFF', '#141210'],
+          weather: '18°C · Mild & Clear',
+          image: uploadedDataUrl || 'assets/images/outfit-blazer-chic.jpg'
+        };
+        const id = document.getElementById('omId').value;
+        if (id) {
+          StyleSyncStore.updateOutfit(id, payload);
+          StyleSyncUI.toast('Outfit updated!', 'success');
+        } else {
+          StyleSyncStore.addOutfit(payload);
+          StyleSyncUI.toast('New curated outfit added!', 'success');
+        }
+        modal.hide();
+        StyleSyncUI.renderAdminSidebarCounts();
+        renderOutfits();
+      });
+
+      ['outfitSearch', 'outfitOccFilter', 'outfitStatusFilter'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderOutfits);
+        document.getElementById(id).addEventListener('change', renderOutfits);
+      });
+
+      renderOutfits();
+      if (new URLSearchParams(window.location.search).get('action') === 'add') {
+        document.getElementById('addOutfitBtn').click();
+      }
+    })();
+  </script>
+</body>
+</html>
