@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Outfit Recommendations – StyleSync</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="ss-app-shell user-shell">
+    <aside class="ss-sidebar" id="userSidebar"></aside>
+
+    <div class="ss-main">
+      <header class="ss-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn-icon-circle d-lg-none" data-sidebar-toggle><i class="bi bi-list"></i></button>
+          <div>
+            <div class="small text-uppercase fw-semibold text-sand" style="font-size:0.65rem;letter-spacing:0.16em;">StyleSync Intelligence</div>
+            <h1 class="font-serif fs-3 mb-0 lh-1">AI Outfit Stylist</h1>
+          </div>
+        </div>
+        <a href="planner.html" class="btn-ss btn-ss-beige btn-ss-sm">
+          <i class="bi bi-calendar3"></i> View Planner
+        </a>
+      </header>
+
+      <main class="ss-content">
+        <!-- Interactive AI Generator Card -->
+        <section class="ss-card p-4 p-lg-5 mb-4 bg-obsidian text-white border-0 position-relative overflow-hidden">
+          <div class="row align-items-end g-4 position-relative">
+            <div class="col-lg-12">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                  <span class="eyebrow mb-1" style="color:#E2D1BA;">Live Demo Engine · v3.2</span>
+                  <h2 class="font-serif display-6 text-white mb-0">Describe your moment, get curated looks</h2>
+                </div>
+                <span class="admin-badge"><i class="bi bi-cpu"></i> Palette Harmony Active</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <label class="form-label form-label-ss" style="color:#D8C6AF;">Occasion</label>
+              <select id="aiOccasion" class="form-select form-select-ss">
+                <option value="All">Any Occasion</option>
+                <option value="Work">Work & Meetings</option>
+                <option value="Casual">Casual Daytime</option>
+                <option value="Evening">Evening & Dinner</option>
+                <option value="Weekend">Weekend Lounge</option>
+                <option value="Party">Party & Soirée</option>
+                <option value="Streetwear">City Streetwear</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <label class="form-label form-label-ss" style="color:#D8C6AF;">Style Aesthetic</label>
+              <select id="aiStyle" class="form-select form-select-ss">
+                <option value="All">All Aesthetics</option>
+                <option value="Quiet Luxury">Quiet Luxury</option>
+                <option value="Minimalist">Minimalist</option>
+                <option value="Classic">Classic</option>
+                <option value="Editorial">Editorial</option>
+                <option value="Romantic">Romantic</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <label class="form-label form-label-ss" style="color:#D8C6AF;">Season / Climate</label>
+              <select id="aiSeason" class="form-select form-select-ss">
+                <option value="All">Any Season</option>
+                <option value="All Season">All Season / Mild</option>
+                <option value="Spring">Spring (18–22°C)</option>
+                <option value="Summer">Summer (24°C+)</option>
+                <option value="Autumn">Autumn (12–17°C)</option>
+                <option value="Winter">Winter (&lt;12°C)</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <button type="button" class="btn-ss btn-ss-light w-100 py-3" id="generateAiBtn">
+                <i class="bi bi-stars"></i> Generate Matches
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Custom Prompt Bar -->
+        <div class="ss-card p-3 mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-2 flex-grow-1">
+            <i class="bi bi-search text-muted-ss ms-2"></i>
+            <input type="text" id="aiKeyword" class="form-control border-0 shadow-none" placeholder="Try: 'blazer', 'cashmere', 'evening', 'minimalist'...">
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="small text-muted-ss" id="aiResultSummary">Showing all looks</span>
+            <button type="button" class="btn-ss btn-ss-beige btn-ss-sm" id="resetAiBtn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Thinking Loader (Hidden by default) -->
+        <div id="aiLoader" class="d-none text-center py-5">
+          <div class="spinner-border text-dark mb-3" role="status"></div>
+          <div class="font-serif fs-3">Analyzing silhouettes & color harmony...</div>
+          <p class="small text-muted-ss mb-0">Matching against your wardrobe preferences</p>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="row g-4" id="aiResultsGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      document.getElementById('userSidebar').innerHTML = StyleSyncUI.userSidebarHTML('recommendations');
+      StyleSyncUI.initSidebarToggle();
+      StyleSyncUI.renderSidebarUserCard();
+      StyleSyncUI.renderUserSidebarCounts();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('occasion')) {
+        document.getElementById('aiOccasion').value = params.get('occasion');
+      }
+
+      function computeFiltered() {
+        const occ = document.getElementById('aiOccasion').value;
+        const style = document.getElementById('aiStyle').value;
+        const season = document.getElementById('aiSeason').value;
+        const q = document.getElementById('aiKeyword').value.trim().toLowerCase();
+
+        let list = StyleSyncStore.getOutfits().filter(o => o.status !== 'Draft');
+        // Dynamic match scoring boost for selected criteria
+        list = list.map(o => {
+          let score = 82;
+          if (occ === 'All' || o.occasion === occ) score += 6;
+          if (style === 'All' || o.style === style) score += 5;
+          if (season === 'All' || o.season === season || o.season === 'All Season') score += 4;
+          return { ...o, displayScore: Math.min(99, score) };
+        });
+
+        let filtered = list.filter(o => {
+          if (occ !== 'All' && o.occasion !== occ) return false;
+          if (style !== 'All' && o.style !== style) return false;
+          if (season !== 'All' && o.season !== season && o.season !== 'All Season') return false;
+          if (q && !`${o.title} ${o.style} ${o.occasion} ${o.notes} ${(o.items || []).join(' ')}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => b.displayScore - a.displayScore);
+        return filtered;
+      }
+
+      function renderResults() {
+        const list = computeFiltered();
+        const grid = document.getElementById('aiResultsGrid');
+        document.getElementById('aiResultSummary').textContent = `${list.length} curated ${list.length === 1 ? 'look' : 'looks'} matched`;
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="col-12">
+              <div class="ss-empty-state">
+                <div class="ss-empty-icon"><i class="bi bi-stars"></i></div>
+                <h4 class="font-serif fs-3">No exact matches for that combination</h4>
+                <p class="text-muted-ss small mb-3">Try broadening the aesthetic or season filter to explore more curated outfits.</p>
+                <button type="button" class="btn-ss btn-ss-dark btn-ss-sm" onclick="document.getElementById('resetAiBtn').click()">Show All Looks</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(o => `
+          <div class="col-md-6 col-xl-4">
+            ${StyleSyncUI.outfitCardHTML({ ...o, matchScore: o.displayScore })}
+          </div>`).join('');
+      }
+
+      document.getElementById('generateAiBtn').addEventListener('click', () => {
+        const grid = document.getElementById('aiResultsGrid');
+        const loader = document.getElementById('aiLoader');
+        grid.classList.add('d-none');
+        loader.classList.remove('d-none');
+        setTimeout(() => {
+          loader.classList.add('d-none');
+          grid.classList.remove('d-none');
+          renderResults();
+          StyleSyncUI.toast('AI recommendations updated based on your filters!', 'success');
+        }, 620);
+      });
+
+      document.getElementById('resetAiBtn').addEventListener('click', () => {
+        document.getElementById('aiOccasion').value = 'All';
+        document.getElementById('aiStyle').value = 'All';
+        document.getElementById('aiSeason').value = 'All';
+        document.getElementById('aiKeyword').value = '';
+        renderResults();
+      });
+
+      document.getElementById('aiKeyword').addEventListener('input', renderResults);
+      document.addEventListener('stylesync:updated', () => {
+        StyleSyncUI.renderUserSidebarCounts();
+        renderResults();
+      });
+
+      renderResults();
+    })();
+  </script>
+</body>
+</html>
