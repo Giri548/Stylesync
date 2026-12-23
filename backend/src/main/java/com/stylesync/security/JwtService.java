@@ -31,6 +31,9 @@ public class JwtService {
         this.expirationMs = expirationMs;
     }
 
+    /**
+     * Generates a signed JWT containing the user's email subject, ID, and roles.
+     */
     public String generateToken(UserDetails userDetails, Long userId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("uid", userId);
@@ -50,15 +53,40 @@ public class JwtService {
                 .compact();
     }
 
+    /**
+     * Extracts the subject (username/email) from a signed JWT.
+     */
     public String extractUsername(String token) {
         return parseClaims(token).getSubject();
     }
 
+    /**
+     * Extracts the numeric user ID ({@code uid}) claim from a signed JWT, or {@code null} if absent.
+     */
+    public Long extractUserId(String token) {
+        Number uid = parseClaims(token).get("uid", Number.class);
+        return uid != null ? uid.longValue() : null;
+    }
+
+    /**
+     * Extracts the expiration timestamp from a signed JWT.
+     */
+    public Date extractExpiration(String token) {
+        return parseClaims(token).getExpiration();
+    }
+
+    /**
+     * Validates that the token is well-formed, validly signed, unexpired, and matches the given user.
+     */
     public boolean isTokenValid(String token, UserDetails userDetails) {
+        if (token == null || token.isBlank() || userDetails == null) {
+            return false;
+        }
         try {
             Claims claims = parseClaims(token);
             String username = claims.getSubject();
-            return username.equalsIgnoreCase(userDetails.getUsername())
+            return username != null
+                    && username.equalsIgnoreCase(userDetails.getUsername())
                     && !claims.getExpiration().before(new Date());
         } catch (JwtException | IllegalArgumentException ex) {
             return false;
