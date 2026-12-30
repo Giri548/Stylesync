@@ -419,3 +419,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Smooth Dashboard Polish & Accessibility
+   ========================================================================== */
+.ss-sidebar {
+  transition: transform 0.32s var(--ss-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+              box-shadow 0.32s ease;
+}
+
+.ss-day-empty {
+  transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ss-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.ss-day-empty:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.ss-search-box input {
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.ss-search-box input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(176, 141, 102, 0.18);
+}
+
+@media (max-width: 575.98px) {
+  .ss-search-box {
+    min-width: 0;
+    width: 100%;
+  }
+}
